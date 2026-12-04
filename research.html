@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | RecSys Lab Sarajevo</title>
+<meta name="description" content="Research of RecSys Lab Sarajevo: group decision support with the CAJO framework and the CHARM chatbot, and trustworthy AI agents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='10' cy='12' r='6' fill='%230E5E6F'/%3E%3Ccircle cx='22' cy='12' r='6' fill='%234A4FA3'/%3E%3Ccircle cx='16' cy='22' r='6' fill='%232D7A4E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">RecSys Lab Sarajevo</a><nav aria-label="Main"><a href="research.html" aria-current="page">Research</a><a href="topics.html">Thesis topics</a><a href="people.html">People</a></nav></div></header>
+<main id="main">
+<div class="pagehead"><div class="wrap"><h1>Research</h1><p>We work in two connected directions: supporting groups in making joint decisions, and making AI agents trustworthy, both in how they act and in how people use them.</p></div></div>
+<section id="cajo" class="alt"><div class="wrap">
+  <h2>Group decision support with CAJO and CHARM</h2>
+  <div class="prose"><p>Most recommender systems for groups simply compute one list of recommendations from the preferences of the members. Real group decisions are different: people discuss, share information, change their minds and negotiate, and a group needs help with the whole process, not only with the final list. The CAJO framework (Ricci and Delić, ACM SIGIR Forum, 2025) describes four roles that an intelligent agent can play to support a group throughout its decision:</p></div>
+  <dl class="roles"><div class="role role-coach"><dt>Coach</dt><dd>helps the members become better decision-makers, for example by helping the group agree on what a good decision is and how to discuss well.</dd></div><div class="role role-arbiter"><dt>Arbiter</dt><dd>looks after the ongoing discussion, for example by noticing when someone's opinion has been left out or when the discussion drifts away from what the group agreed on.</dd></div><div class="role role-judge"><dt>Judge</dt><dd>evaluates the options and the decision, for example by recommending options, checking whether a choice follows what the group agreed, and explaining why.</dd></div><div class="role role-oracle"><dt>Oracle</dt><dd>provides knowledge about the options, for example by answering the group's questions.</dd></div></dl>
+  <div class="prose"><p>CHARM is the chatbot in which we bring CAJO to life. It joins a group chat in Telegram, where friends decide together, for example where to travel, which apartment to rent or what to do together. Today, CHARM already covers parts of these roles: it records the options members suggest and their reactions, ranks the options and explains how the ranking was computed (Judge), and shows the group a summary of where the discussion stands and invites quieter members to share their opinions (Arbiter). The topics below add the missing pieces: a Coach that helps the group agree on what a good decision is and how to discuss, an Arbiter that keeps the discussion on track and asks members about changes in their preferences, a Judge that explains better, and models that help CHARM understand what each member wants and what role they play.</p><p>The roles are not separate tools. In a real discussion they work together and overlap: the Coach sets things up at the start, the Arbiter follows the discussion, and the Judge evaluates and explains at the end, often within the same conversation. A complete CAJO agent therefore has to orchestrate the roles, deciding which one should act, when and how, and CHARM is where this orchestration is built and tested with real groups. For this reason, our topics are organized around goals CHARM should achieve, and each topic involves the roles needed to reach its goal.</p></div>
+  <p><a class="btn ghost" href="topics.html#cajo">Thesis topics in this direction</a></p>
+</div></section>
+<section id="trustworthy"><div class="wrap">
+  <h2>Trustworthy agents</h2>
+  <div class="prose"><p>AI assistants and recommenders are now part of how we learn, search for information and make decisions. They are useful, but they also make mistakes, and it is tempting to accept whatever they say without thinking. Research shows that people often accept wrong AI answers, especially when the AI sounds confident, explains itself in detail, or says what they already believe. If we stop checking, comparing and reasoning, we slowly hand over our decisions and our knowledge to systems we do not fully understand.</p><p>This direction looks at the problem from two sides:</p></div>
+  <div class="sides"><div class="side"><h3>Reliable agents</h3><p>how to build AI agents that act in the real world in a controlled, predictable and safe way (TA1).</p></div><div class="side"><h3>Critical users</h3><p>how to help people become better thinkers while using AI: to check what AI tells them, compare different sources, notice when they only listen to sources that confirm what they already believe, and make choices they can justify (TA2–TA5).</p></div></div>
+  <p><a class="btn ghost" href="topics.html#trustworthy">Thesis topics in this direction</a></p>
+</div></section>
+<section class="alt"><div class="wrap">
+  <h2>Publications</h2>
+  <div class="prose"><p>Our work is published at venues such as ACM RecSys, ACM UMAP, ACM IUI, ACM TiiS and User Modeling and User-Adapted Interaction. See the full list on the <a href="people.html#publications">People</a> page.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div><strong>RecSys Lab Sarajevo</strong><br>Faculty of Electrical Engineering, University of Sarajevo</div>
+<div>Interested in a thesis topic? Write to<br><strong>Assoc. Prof. Dr. Amra Delić Halilović</strong>, <a href="mailto:adelic@etf.unsa.ba">adelic@etf.unsa.ba</a></div>
+</div></footer>
+
+</body>
+</html>
