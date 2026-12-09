@@ -16,7 +16,9 @@
 details.topic.taken{background:var(--surface)}
 details.topic.taken .ttitle,details.topic.taken .code{color:var(--muted)}
 .taken-note{grid-column:1 / -1;margin:0;font-size:16px;font-weight:600;color:#8A4512}
-@media (prefers-color-scheme:dark){.taken-badge{background:#3A2A1E;color:#F0B98A}.taken-note{color:#F0B98A}}
+.reserved-badge{font-size:14px;font-weight:600;border-radius:999px;padding:3px 12px;white-space:nowrap;background:#E4E5F6;color:#4A4FA3}
+.reserved-note{grid-column:1 / -1;margin:0;font-size:16px;font-weight:600;color:#4A4FA3}
+@media (prefers-color-scheme:dark){.taken-badge{background:#3A2A1E;color:#F0B98A}.taken-note{color:#F0B98A}.reserved-badge{background:#262A4A;color:#B3B6EE}.reserved-note{color:#B3B6EE}}
 @media (max-width:860px){.badges{grid-column:2;justify-self:start}}
 </style>
 </head>
@@ -62,6 +64,8 @@ const TOPICS=[{"code": "T1a", "title": "Helping a group agree on what a good dec
 const st={dir:'all',lvl:'all'};
 // Topics already taken by students: add or remove codes here.
 const TAKEN=['T5','T6','T9','TA1','TA5'];
+// Topics reserved by a student but not yet confirmed: add or remove codes here.
+const RESERVED=['T1a','T2a'];
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function build(){
   ['cajo','ta'].forEach(g=>{
@@ -69,12 +73,13 @@ function build(){
     TOPICS.filter(t=>t.dir===g).forEach(t=>{
       const d=el('details','topic'); d.id=t.code; d.dataset.lvl=t.level;
       const s=el('summary');
-      const bd=el('span','badges');if(TAKEN.includes(t.code)){bd.append(el('span','taken-badge','Taken'));d.classList.add('taken');}bd.append(el('span','lvl '+(t.level==='Master'?'m':'b'),t.level));
+      const bd=el('span','badges');if(TAKEN.includes(t.code)){bd.append(el('span','taken-badge','Taken'));d.classList.add('taken');}else if(RESERVED.includes(t.code)){bd.append(el('span','reserved-badge','Reserved'));}bd.append(el('span','lvl '+(t.level==='Master'?'m':'b'),t.level));
       s.append(el('span','code',t.code),el('span','ttitle',t.title),bd);
       if(t.note)s.append(el('span','pair',t.note));
       d.append(s);
       const b=el('div','tbody');
       if(TAKEN.includes(t.code))b.append(el('p','taken-note','This topic has already been taken.'));
+      else if(RESERVED.includes(t.code))b.append(el('p','reserved-note','This topic is currently reserved.'));
       t.sections.forEach(x=>{const k=el('div',x.h==='In short'?'wide':'');k.append(el('h4',null,x.h));if(x.p)k.append(el('p',null,x.p));if(x.items.length){const u=el('ul');x.items.forEach(i=>u.append(el('li',null,i)));k.append(u);}b.append(k);});
       const l=el('a','tlink','Link to this topic');l.href='#'+t.code;b.append(l);
       d.append(b);box.append(d);
